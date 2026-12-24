@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "repo": "crawl-forge",
+  "license": "Apache-2.0",
+  "created_date": "2026-12-24",
+  "updated_date": "2026-12-24",
+  "overview_title": "crawl-forge 기술 스택 · 공식 문서 · 표준·오픈소스 추적 허브",
+  "overview_description": "crawl-forge 설계 정본 저장소의 웹 크롤링 준수 표준(RFC 9309·Sitemap·llms.txt·TDMRep), Python 3.14·PostgreSQL 18·Playwright·GCP 서버리스·관측성·CI/CD 아키텍처 기술 스택 추적 지도",
+  "related_docs": [
+    {
+      "label": "최종 설계 명세서 (DESIGN_SPEC.md)",
+      "path": "../DESIGN_SPEC.md"
+    },
+    {
+      "label": "API 계약 (API_CONTRACT.md)",
+      "path": "../API_CONTRACT.md"
+    },
+    {
+      "label": "5계층 테스트 전략 (TEST_STRATEGY.md)",
+      "path": "../TEST_STRATEGY.md"
+    },
+    {
+      "label": "CI/CD·관측성 전략 (CICD_STRATEGY.md)",
+      "path": "../CICD_STRATEGY.md"
+    },
+    {
+      "label": "운영 절차서 (RUNBOOK.md)",
+      "path": "../RUNBOOK.md"
+    }
+  ],
+  "domains": [
+    {
+      "id": "01-compliance-and-api-standards",
+      "filename": "01-compliance-and-api-standards.md",
+      "title": "01. 크롤링 준수 표준 · 사내 API 계약",
+      "summary": "RFC 9309·Sitemap·X-Robots-Tag·llms.txt·W3C TDMRep 5종 봇 판독 준수 경계와 OpenAPI 3.1·RFC 9457 API 계약 표준"
+    },
+    {
+      "id": "02-runtime-and-data-architecture",
+      "filename": "02-runtime-and-data-architecture.md",
+      "title": "02. 런타임 · 브라우저 수집 · PostgreSQL 18 데이터 계층 (설계 정본)",
+      "summary": "Python 3.14 asyncio·FastAPI·Pydantic v2, HTTPX·Playwright SSRF 방어 수집 엔진, PostgreSQL 18·psycopg 3·SQLite 3 WAL 영속성 설계"
+    },
+    {
+      "id": "03-cloud-ops-and-governance",
+      "filename": "03-cloud-ops-and-governance.md",
+      "title": "03. 클라우드 서버리스 · 관측성 · 공급망 거버넌스 (설계 정본)",
+      "summary": "Google Cloud Run·Cloud SQL·Cloud Scheduler, Cloud Monitoring PromQL 경보, Docker(tini)·Kubernetes/Argo 참조 프로필, WIF OIDC·SLSA v1.0·Ruff 규율"
+    }
+  ],
+  "technologies": [
+    {
+      "id": "rfc9309-sitemap-xrobots",
+      "domain": "01-compliance-and-api-standards",
+      "name": "RFC 9309 (Robots Exclusion) · Sitemap · X-Robots-Tag",
+      "version": "IETF RFC 9309 · Sitemap 0.9",
+      "category": "크롤링 합법성 · 봇 준수 경계",
+      "role": "대상 호스트 robots.txt, Sitemap XML, HTTP X-Robots-Tag 지시자를 비우회 준수 게이트로 우선 평가",
+      "official_doc_root": "https://datatracker.ietf.org/doc/html/rfc9309",
+      "source_kind": "standard",
+      "used_in": [
+        {
+          "path": "docs/DESIGN_SPEC.md",
+          "note": "5종 봇 판독 문서 준수 게이트 및 실패 닫힘(fail-closed) 설계"
+        },
+        {
+          "path": "references/official-docs.md",
+          "note": "RFC 9309·Sitemap·X-Robots-Tag 공식 명세 색인"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "IETF RFC 9309 (Robots Exclusion Protocol)",
+          "url": "https://datatracker.ietf.org/doc/html/rfc9309",
+          "principle": "Allow/Disallow 매칭·캐시 TTL·5xx 일시 중단 표준 규칙"
+        }
+      ],
+      "oss_traces": []
+    },
+    {
+      "id": "llmstxt-w3c-tdmrep",
+      "domain": "01-compliance-and-api-standards",
+      "name": "llms.txt & W3C TDM Reservation Protocol (TDMRep)",
+      "version": "llms.txt · W3C TDMRep §6.1/§6.7",
+      "category": "AI·텍스트 마이닝 권리 유보 표준",
+      "role": "사이트의 llms.txt 및 W3C TDMRep 헤더/메타데이터 권리 유보 선언을 수집 정책 판정에 통합",
+      "official_doc_root": "https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/",
+      "source_kind": "standard",
+      "used_in": [
+        {
+          "path": "docs/DESIGN_SPEC.md",
+          "note": "llms.txt·TDMRep §6.1/§6.7 권리 유보 검사 흐름 설계"
+        },
+        {
+          "path": "references/official-docs.md",
+          "note": "W3C TDMRep 및 llms.txt 원전 주소 정본"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "W3C TDM Reservation Protocol",
+          "url": "https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/",
+          "principle": "tdm-reservation 헤더 및 /.well-known/tdmrep.json 기반 권리 유보 준수"
+        }
+      ],
+      "oss_traces": []
+    },
+    {
+      "id": "openapi-rfc9457",
+      "domain": "01-compliance-and-api-standards",
+      "name": "OpenAPI 3.1 & RFC 9457 Problem Details",
+      "version": "OpenAPI 3.1 · IETF RFC 9457",
+      "category": "사내 조회·운영 제어 API 계약",
+      "role": "조회 11종·제어 5종 엔드포인트, 3종 자격 분리, lock_token 2단계 멱등 키 및 15종 표준 오류 스키마 명세",
+      "official_doc_root": "https://spec.openapis.org/oas/v3.1.0",
+      "source_kind": "standard",
+      "used_in": [
+        {
+          "path": "docs/API_CONTRACT.md",
+          "note": "OpenAPI 3.1 엔드포인트·camelCase DTO 14종·RFC 9457 오류 15종 정본"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "IETF RFC 9457 (Problem Details for HTTP APIs)",
+          "url": "https://datatracker.ietf.org/doc/html/rfc9457",
+          "principle": "application/problem+json 구조화 오류 응답 규격"
+        }
+      ],
+      "oss_traces": []
+    },
+    {
+      "id": "python-fastapi-pydantic",
+      "domain": "02-runtime-and-data-architecture",
+      "name": "Python 3.14 · asyncio · FastAPI · Pydantic v2",
+      "version": "Python 3.14 (설계 기준)",
+      "category": "백엔드 런타임 · API 프레임워크",
+      "role": "비동기 수집 워커·조회/제어 API 서버 및 엄격 타입 DTO 검증 계층 설계 기준",
+      "official_doc_root": "https://fastapi.tiangolo.com/",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/fastapi/fastapi",
+      "oss_ref": "0.115.6",
+      "used_in": [
+        {
+          "path": "docs/DESIGN_SPEC.md",
+          "note": "Python 3.14 asyncio 기반 적응형 수집 워커 아키텍처"
+        },
+        {
+          "path": "docs/API_CONTRACT.md",
+          "note": "FastAPI 미들웨어 순서·요청 크기 상한·DTO 계약"
+        },
+        {
+          "path": "ruff.toml",
+          "note": "저장소 정적 분석 및 코드 품질 규칙"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "FastAPI Official Documentation",
+          "url": "https://fastapi.tiangolo.com/",
+          "principle": "Pydantic v2 기반 요청/응답 계약 및 OpenAPI 3.1 자동 생성"
+        }
+      ],
+      "oss_traces": [
+        {
+          "label": "fastapi/fastapi 0.115.6 태그",
+          "url": "https://github.com/fastapi/fastapi/releases/tag/0.115.6",
+          "note": "FastAPI 참조 기준 릴리스"
+        }
+      ]
+    },
+    {
+      "id": "httpx-playwright",
+      "domain": "02-runtime-and-data-architecture",
+      "name": "HTTPX & Playwright (SSRF-Hardened Fetchers)",
+      "version": "HTTPX · Playwright (27-CIDR SSRF 방어 설계)",
+      "category": "HTTP 클라이언트 · 헤드리스 브라우저",
+      "role": "정적 HTTP 수집(HTTPX)과 동적 렌더링(Playwright)에서 27-CIDR·IDNA·OOPIF·CDP 3xx SSRF 방어 설계",
+      "official_doc_root": "https://playwright.dev/python/docs/intro",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/microsoft/playwright-python",
+      "oss_ref": "v1.49.1",
+      "used_in": [
+        {
+          "path": "docs/DESIGN_SPEC.md",
+          "note": "HTTPX·Playwright 2단계 수집 및 SSRF 다층 방어 명세"
+        },
+        {
+          "path": "docs/TEST_STRATEGY.md",
+          "note": "모의 커머스 16대 시나리오 및 Playwright 보안 경계 테스트 설계"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "Playwright Python Network Interception",
+          "url": "https://playwright.dev/python/docs/network",
+          "principle": "라우트 인터셉트로 교차 오리진·팝업·리다이렉트 요청을 사전 검사"
+        }
+      ],
+      "oss_traces": [
+        {
+          "label": "microsoft/playwright-python v1.49.1 태그",
+          "url": "https://github.com/microsoft/playwright-python/releases/tag/v1.49.1",
+          "note": "Playwright Python 참조 릴리스"
+        }
+      ]
+    },
+    {
+      "id": "postgresql18-psycopg3-sqlite",
+      "domain": "02-runtime-and-data-architecture",
+      "name": "PostgreSQL 18 · psycopg 3 · SQLite 3 WAL",
+      "version": "PostgreSQL 18 (C.UTF-8) · psycopg 3",
+      "category": "영속 저장소 · 동시성 조율",
+      "role": "19개 물리 테이블, SKIP LOCKED·lease_token 하트비트, UNLOGGED 조율 테이블, 비슈퍼유저 _a/_b 롤 분리 설계",
+      "official_doc_root": "https://www.postgresql.org/docs/18/",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/psycopg/psycopg",
+      "oss_ref": "3.2.4",
+      "used_in": [
+        {
+          "path": "docs/DESIGN_SPEC.md",
+          "note": "19개 물리 테이블·34개 인덱스·6종 역할 권한 매트릭스 정본"
+        },
+        {
+          "path": "docs/RUNBOOK.md",
+          "note": "비슈퍼유저 _a/_b 롤 회전 및 pg_export_snapshot 백업 복구 절차"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "PostgreSQL 18 Row Locking (SKIP LOCKED)",
+          "url": "https://www.postgresql.org/docs/18/sql-select.html",
+          "principle": "8워커 병렬 작업 점유 시 락 대기를 제거하는 SKIP LOCKED 패턴"
+        }
+      ],
+      "oss_traces": [
+        {
+          "label": "psycopg/psycopg 3.2.4 태그",
+          "url": "https://github.com/psycopg/psycopg/releases/tag/3.2.4",
+          "note": "PostgreSQL 비동기 libpq 드라이버 기준"
+        }
+      ]
+    },
+    {
+      "id": "gcp-cloudrun-cloudsql-scheduler",
+      "domain": "03-cloud-ops-and-governance",
+      "name": "Google Cloud Run · Cloud SQL · Cloud Scheduler",
+      "version": "Cloud Run Service + 6 Jobs · Cloud SQL Private IP",
+      "category": "서버리스 인프라 (설계 기준)",
+      "role": "Direct VPC Egress + Cloud SQL Private IP(sslmode=verify-ca)와 6종 스케줄러 잡 기반 월 $35 상한 서버리스 설계",
+      "official_doc_root": "https://cloud.google.com/run/docs",
+      "source_kind": "standard",
+      "used_in": [
+        {
+          "path": "docs/DESIGN_SPEC.md",
+          "note": "GCP 서버리스 아키텍처·연결 예산(<=24/40)·월 $35 비용 한도 표"
+        },
+        {
+          "path": "docs/RUNBOOK.md",
+          "note": "7종 서비스 계정·11종 비밀 무중단 회전 및 4단계 부트스트랩"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "Google Cloud Run Jobs & Direct VPC",
+          "url": "https://cloud.google.com/run/docs/create-jobs",
+          "principle": "배치 워커·드리이너·마이그레이터를 유휴 비용 없는 Jobs로 분리"
+        }
+      ],
+      "oss_traces": []
+    },
+    {
+      "id": "cloud-monitoring-promql",
+      "domain": "03-cloud-ops-and-governance",
+      "name": "Google Cloud Managed Service for Prometheus (PromQL)",
+      "version": "GMP · last_over_time · 8종 경보",
+      "category": "관측성 · 이상탐지 경보",
+      "role": "5레이블 카디널리티 상한과 last_over_time·필수 0 방출 PromQL 8종 경보 규칙 설계",
+      "official_doc_root": "https://prometheus.io/docs/prometheus/latest/querying/basics/",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/prometheus/prometheus",
+      "oss_ref": "v3.2.1",
+      "used_in": [
+        {
+          "path": "docs/CICD_STRATEGY.md",
+          "note": "GMP last_over_time PromQL 8종 경보 및 관측성 전략"
+        },
+        {
+          "path": "docs/RUNBOOK.md",
+          "note": "감사 API 및 지표 기반 6대 장애 대응 절차"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "Prometheus Querying (PromQL)",
+          "url": "https://prometheus.io/docs/prometheus/latest/querying/basics/",
+          "principle": "서버리스 스케일-투-제로 환경에서 결측치 오경보를 줄이는 last_over_time 질의"
+        }
+      ],
+      "oss_traces": [
+        {
+          "label": "prometheus/prometheus v3.2.1 태그",
+          "url": "https://github.com/prometheus/prometheus/releases/tag/v3.2.1",
+          "note": "PromQL 기준 릴리스"
+        }
+      ]
+    },
+    {
+      "id": "docker-tini-k8s-argo",
+      "domain": "03-cloud-ops-and-governance",
+      "name": "Docker (tini) · Kubernetes · Argo Workflows (Reference Profile)",
+      "version": "tini ENTRYPOINT · Self-Hosted K8s/Argo Profile",
+      "category": "컨테이너 · 선택 오케스트레이션",
+      "role": "좀비 Chromium 프로세스 회수를 위한 tini ENTRYPOINT와 대규모 확장 시 선택 자가 호스팅 Kubernetes/Argo 참조 프로필 정의",
+      "official_doc_root": "https://argo-workflows.readthedocs.io/en/stable/",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/argoproj/argo-workflows",
+      "oss_ref": "v3.6.2",
+      "used_in": [
+        {
+          "path": "docs/CICD_STRATEGY.md",
+          "note": "tini ENTRYPOINT 컨테이너 규격 및 카나리·롤백 전략"
+        },
+        {
+          "path": "docs/DESIGN_SPEC.md",
+          "note": "선택 자가 호스팅 Kubernetes·Argo Workflows 확장 경계"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "Argo Workflows Documentation",
+          "url": "https://argo-workflows.readthedocs.io/en/stable/",
+          "principle": "DAG 기반 대규모 분산 크롤링 파이프라인 확장 참조 아키텍처"
+        }
+      ],
+      "oss_traces": [
+        {
+          "label": "argoproj/argo-workflows v3.6.2 태그",
+          "url": "https://github.com/argoproj/argo-workflows/releases/tag/v3.6.2",
+          "note": "자가 호스팅 워크플로 참조 릴리스"
+        }
+      ]
+    },
+    {
+      "id": "wif-slsa-ruff-governance",
+      "domain": "03-cloud-ops-and-governance",
+      "name": "GitHub Actions · WIF OIDC · SLSA v1.0 · Ruff",
+      "version": "40-char SHA · SLSA v1.0 · Ruff",
+      "category": "공급망 보안 · 정적 규율",
+      "role": "PR 필수 게이트 6종, 공유 WIF OIDC 복합 CEL 스코핑, SLSA v1.0 증명, Doc-as-Code 동시 갱신 규약 정의",
+      "official_doc_root": "https://slsa.dev/spec/v1.0/",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/astral-sh/ruff",
+      "oss_ref": "0.14.10",
+      "used_in": [
+        {
+          "path": "docs/CICD_STRATEGY.md",
+          "note": "PR 게이트 6종·WIF OIDC CEL·SLSA v1.0 공급망 설계"
+        },
+        {
+          "path": "ruff.toml",
+          "note": "저장소 Ruff 린트 규칙 설정"
+        },
+        {
+          "path": "AGENTS.md",
+          "note": "Doc-as-Code 동시 갱신 및 비우회 준수 규약"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "SLSA v1.0 Provenance",
+          "url": "https://slsa.dev/spec/v1.0/",
+          "principle": "무키 OIDC 서명 기반 컨테이너 빌드 출처 증명"
+        }
+      ],
+      "oss_traces": [
+        {
+          "label": "astral-sh/ruff 0.14.10 태그",
+          "url": "https://github.com/astral-sh/ruff/releases/tag/0.14.10",
+          "note": "Python 린터 기준 릴리스"
+        }
+      ]
+    }
+  ]
+}
