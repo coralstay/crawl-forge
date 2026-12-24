@@ -1,0 +1,54 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+
+# Local Databases, Backups & Failure Repro Artifacts
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.pgdump
+*.sql.zst
+artifacts/
+repro-bundles/
+playwright-report/
+test-results/
+
+# Terraform (.terraform.lock.hcl은 공급자 해시 고정 및 -lockfile=readonly 검증을 위해 Git 추적)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.tfvars
+!*.tfvars.example
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*-credentials.json
+
+# Local References (symlinks, snapshots, clones recreated via references/sync_references.py)
+references/books/linked/
+references/oss/cloned/
+references/oss/linked/
+references/docs/
+references/sync_report.json
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.bak

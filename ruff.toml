@@ -1,0 +1,28 @@
+# ---
+# title: crawl-forge Ruff 정적 분석 설정
+# description: 'references/sync_references.py 및 향후 Python 코드의 E/F/W/I/B/UP/S/C901/RUF 정적 분석 기준'
+# authors: [coralstay]
+# reviewers:
+#   - compliance-protocol-auditor
+#   - postgres-extraction-auditor
+#   - infra-sre-devsecops-auditor
+# license: Apache-2.0
+# status: published
+# created_date: '2026-12-24'
+# reviewed_date: '2026-12-24'
+# published_date: '2026-12-24'
+# updated_date: '2026-12-24'
+# ---
+# [왜] 단독 ruff check 실행 시 S·C901·RUF 규칙과 noqa 지시어 정합성을 일관되게 검증한다.
+# [동작] Python 3.9+ 대상 줄 길이 88, 순환 복잡도 10, 보안 규칙(S)과 RUF 규칙을 활성화한다.
+# [확인] ruff check --no-cache references/sync_references.py 및 source-header lint --strict 통과.
+# [한계] 0단계 코드 스캐폴딩 시 pyproject.toml로 이관하거나 확장할 수 있다.
+
+target-version = "py39"
+line-length = 88
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C901", "RUF"]
+
+[lint.mccabe]
+max-complexity = 10
