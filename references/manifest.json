@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "project": "crawl-forge",
+  "description": "웹 크롤링 컴플라이언스·프로토콜·추출·저장·API·배치·보안 공식 문서 26건, 도서·법령 19종, 로컬 미러 16종, 상류 오픈소스 10종 단일 정본",
+  "official_docs": [
+    {
+      "category": "bot-exclusion-and-discovery",
+      "slug": "rfc9309-robots-exclusion-protocol",
+      "title": "IETF RFC 9309 — Robots Exclusion Protocol (robots.txt)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9309.txt"
+    },
+    {
+      "category": "bot-exclusion-and-discovery",
+      "slug": "sitemaps-xml-protocol-0-9",
+      "title": "sitemaps.org — Sitemaps XML Format Protocol 0.9",
+      "url": "https://www.sitemaps.org/protocol.html"
+    },
+    {
+      "category": "bot-exclusion-and-discovery",
+      "slug": "google-robots-meta-and-x-robots-tag",
+      "title": "Google Search Central — Robots Meta Tag & X-Robots-Tag",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+    },
+    {
+      "category": "bot-exclusion-and-discovery",
+      "slug": "google-robots-txt-specification",
+      "title": "Google Search Central — How Google Interprets robots.txt",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt"
+    },
+    {
+      "category": "bot-exclusion-and-discovery",
+      "slug": "llmstxt-proposal",
+      "title": "llmstxt.org — The /llms.txt Proposal (v2.1)",
+      "url": "https://llmstxt.org/"
+    },
+    {
+      "category": "bot-exclusion-and-discovery",
+      "slug": "w3c-tdmrep-reservation-protocol",
+      "title": "W3C — Text and Data Mining Reservation Protocol (TDMRep)",
+      "url": "https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/"
+    },
+    {
+      "category": "http-and-uri-rfcs",
+      "slug": "rfc9110-http-semantics",
+      "title": "IETF RFC 9110 — HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.txt"
+    },
+    {
+      "category": "http-and-uri-rfcs",
+      "slug": "rfc9111-http-caching",
+      "title": "IETF RFC 9111 — HTTP Caching",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.txt"
+    },
+    {
+      "category": "http-and-uri-rfcs",
+      "slug": "rfc6585-additional-http-status-codes",
+      "title": "IETF RFC 6585 — Additional HTTP Status Codes (429)",
+      "url": "https://www.rfc-editor.org/rfc/rfc6585.txt"
+    },
+    {
+      "category": "http-and-uri-rfcs",
+      "slug": "rfc3986-uri-generic-syntax",
+      "title": "IETF RFC 3986 — Uniform Resource Identifier Generic Syntax",
+      "url": "https://www.rfc-editor.org/rfc/rfc3986.txt"
+    },
+    {
+      "category": "http-and-uri-rfcs",
+      "slug": "rfc9457-problem-details",
+      "title": "IETF RFC 9457 — Problem Details for HTTP APIs",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457.txt"
+    },
+    {
+      "category": "http-and-uri-rfcs",
+      "slug": "ietf-idempotency-key-header",
+      "title": "IETF Draft — The Idempotency-Key HTTP Request Header Field",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/"
+    },
+    {
+      "category": "structured-web-data",
+      "slug": "schema-org-product",
+      "title": "schema.org — Product Vocabulary",
+      "url": "https://schema.org/Product"
+    },
+    {
+      "category": "structured-web-data",
+      "slug": "schema-org-offer",
+      "title": "schema.org — Offer Vocabulary",
+      "url": "https://schema.org/Offer"
+    },
+    {
+      "category": "structured-web-data",
+      "slug": "schema-org-aggregaterating",
+      "title": "schema.org — AggregateRating Vocabulary",
+      "url": "https://schema.org/AggregateRating"
+    },
+    {
+      "category": "structured-web-data",
+      "slug": "w3c-json-ld-1-1",
+      "title": "W3C — JSON-LD 1.1 Recommendation",
+      "url": "https://www.w3.org/TR/json-ld11/"
+    },
+    {
+      "category": "runtime-storage-workflow",
+      "slug": "python-asyncio",
+      "title": "Python 3 — asyncio Asynchronous I/O",
+      "url": "https://docs.python.org/3/library/asyncio.html"
+    },
+    {
+      "category": "runtime-storage-workflow",
+      "slug": "httpx-async-support",
+      "title": "HTTPX — Async Support & Connection Limits",
+      "url": "https://www.python-httpx.org/async/"
+    },
+    {
+      "category": "runtime-storage-workflow",
+      "slug": "playwright-python-intro",
+      "title": "Playwright Python — Browser Context & Isolation",
+      "url": "https://playwright.dev/python/docs/intro"
+    },
+    {
+      "category": "runtime-storage-workflow",
+      "slug": "fastapi-official",
+      "title": "FastAPI Official Documentation",
+      "url": "https://fastapi.tiangolo.com/"
+    },
+    {
+      "category": "runtime-storage-workflow",
+      "slug": "pydantic-v2-models",
+      "title": "Pydantic v2 — Models & Strict Validation",
+      "url": "https://docs.pydantic.dev/latest/concepts/models/"
+    },
+    {
+      "category": "runtime-storage-workflow",
+      "slug": "postgresql-18-insert-on-conflict",
+      "title": "PostgreSQL 18 — INSERT ON CONFLICT & Partitioning",
+      "url": "https://www.postgresql.org/docs/18/sql-insert.html"
+    },
+    {
+      "category": "runtime-storage-workflow",
+      "slug": "psycopg-3-async",
+      "title": "Psycopg 3 — Asynchronous Operations & Connection Pool",
+      "url": "https://www.psycopg.org/psycopg3/docs/advanced/async.html"
+    },
+    {
+      "category": "runtime-storage-workflow",
+      "slug": "argo-workflows-cron-workflows",
+      "title": "Argo Workflows — CronWorkflows & DAG Templates",
+      "url": "https://argo-workflows.readthedocs.io/en/latest/cron-workflows/"
+    },
+    {
+      "category": "security",
+      "slug": "owasp-ssrf-prevention",
+      "title": "OWASP — Server-Side Request Forgery Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+    },
+    {
+      "category": "security",
+      "slug": "owasp-api-security-top-10",
+      "title": "OWASP — API Security Top 10 (2023)",
+      "url": "https://owasp.org/API-Security/editions/2023/en/0x00-header/"
+    }
+  ],
+  "doctree_books": [
+    {"slug": "http-the-definitive-guide", "path": "~/githubs/freeride/networking/contents/HTTP-완벽-가이드"},
+    {"slug": "intro-information-retrieval", "path": "~/githubs/freeride/handcrafted-python/contents/An-Introduction-to-Information-Retrieval"},
+    {"slug": "fluent-python", "path": "~/githubs/freeride/handcrafted-python/contents/flunt-python"},
+    {"slug": "llm-app-development", "path": "~/githubs/freeride/handcrafted-python/contents/LLM을-활용한-실전-AI-애플리케이션-개발"},
+    {"slug": "ddia", "path": "~/githubs/freeride/software-architecture/contents/데이터-중심-어플리케이션-설계"},
+    {"slug": "modern-api-architecture", "path": "~/githubs/freeride/software-architecture/contents/모던-API-아키텍처-설계-전략"},
+    {"slug": "large-scale-web-services", "path": "~/githubs/freeride/software-architecture/contents/웹-개발자를-위한-대규모-서비스를-지탱하는-기술"},
+    {"slug": "sql-antipatterns", "path": "~/githubs/freeride/databases/contents/SQL-안티패턴"},
+    {"slug": "friendly-sql-tuning", "path": "~/githubs/freeride/databases/contents/친절한-SQL-튜닝"},
+    {"slug": "clean-architecture", "path": "~/githubs/freeride/coding-style-refactoring-principles/contents/만들면서-배우는-클린아키텍처"},
+    {"slug": "unit-testing-principles", "path": "~/githubs/freeride/coding-style-refactoring-principles/contents/유닛-테스팅-단위-테스트"},
+    {"slug": "ddd-start", "path": "~/githubs/freeride/coding-style-refactoring-principles/contents/도메인-주도-개발-시작하기"},
+    {"slug": "building-secure-reliable-systems", "path": "~/githubs/freeride/cloud-devops/contents/Building-Secuire-And-Reliable-System"},
+    {"slug": "prometheus-monitoring", "path": "~/githubs/freeride/cloud-devops/contents/프로메테우스-오픈소스-모니터링-시스템"},
+    {"slug": "kubernetes-book", "path": "~/githubs/freeride/cloud-devops/contents/The-Kubernetes-book-2023-Edition"},
+    {"slug": "law-copyright", "path": "~/githubs/freeride/law/contents/저작권법"},
+    {"slug": "law-commercial", "path": "~/githubs/freeride/law/contents/상법"},
+    {"slug": "law-criminal", "path": "~/githubs/freeride/law/contents/형법"},
+    {"slug": "law-civil", "path": "~/githubs/freeride/law/contents/민법"}
+  ],
+  "local_oss_links": [
+    {"name": "cpython", "path": "~/githubs/freeride/.opensource/cpython"},
+    {"name": "postgres", "path": "~/githubs/freeride/.opensource/postgres"},
+    {"name": "sqlite", "path": "~/githubs/freeride/.opensource/sqlite"},
+    {"name": "prometheus", "path": "~/githubs/freeride/.opensource/prometheus"},
+    {"name": "opentelemetry-specification", "path": "~/githubs/freeride/.opensource/opentelemetry-specification"},
+    {"name": "kubernetes-website", "path": "~/githubs/freeride/.opensource/kubernetes-website"},
+    {"name": "docker-docs", "path": "~/githubs/freeride/.opensource/docker-docs"},
+    {"name": "Backlog.md", "path": "~/githubs/opensource/in-use/Backlog.md"},
+    {"name": "ruff", "path": "~/githubs/opensource/in-use/ruff"},
+    {"name": "gitleaks", "path": "~/githubs/opensource/in-use/gitleaks"},
+    {"name": "trivy", "path": "~/githubs/opensource/in-use/trivy"},
+    {"name": "kubeconform", "path": "~/githubs/opensource/in-use/kubeconform"},
+    {"name": "sqlfluff", "path": "~/githubs/opensource/in-use/sqlfluff"},
+    {"name": "actionlint", "path": "~/githubs/opensource/in-use/actionlint"},
+    {"name": "terraform", "path": "~/githubs/opensource/in-use/terraform"},
+    {"name": "checkov", "path": "~/githubs/opensource/in-use/checkov"}
+  ],
+  "upstream_oss_clones": [
+    {"name": "robotstxt", "url": "https://github.com/google/robotstxt.git"},
+    {"name": "protego", "url": "https://github.com/scrapy/protego.git"},
+    {"name": "httpx", "url": "https://github.com/encode/httpx.git"},
+    {"name": "playwright-python", "url": "https://github.com/microsoft/playwright-python.git"},
+    {"name": "fastapi", "url": "https://github.com/fastapi/fastapi.git"},
+    {"name": "pydantic", "url": "https://github.com/pydantic/pydantic.git"},
+    {"name": "psycopg", "url": "https://github.com/psycopg/psycopg.git"},
+    {"name": "argo-workflows", "url": "https://github.com/argoproj/argo-workflows.git"},
+    {"name": "selectolax", "url": "https://github.com/rushter/selectolax.git"},
+    {"name": "prometheus-client-python", "url": "https://github.com/prometheus/client_python.git"}
+  ]
+}
