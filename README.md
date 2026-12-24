@@ -33,6 +33,7 @@ updated_date: '2026-12-24'
 | 적대적 교차 검증 리포트 (`GO`) | [docs/CROSS_VERIFICATION_REPORT.md](docs/CROSS_VERIFICATION_REPORT.md) | 3인 전문 에이전트 7회전 적대적 교차 검증 **3/3 만장일치 `GO`** (`Critical 0`, `High 0`) 확정 및 1~7차 누적 215건 해소 원장 |
 | 구현 실물 리스크 원장 | [docs/IMPLEMENTATION_RISK_REGISTER.md](docs/IMPLEMENTATION_RISK_REGISTER.md) | 0단계 착수 전 사전 동결 등록한 12개 실물 기술 변수(`R-01`~`R-12`)와 0~5단계 실측 적중·신규 발견(`U-*`) 대조 원장 |
 | 라이선스 정본 | [LICENSE](LICENSE) | `Apache-2.0` 라이선스 정본 |
+| 기술 스택 추적 허브 | [docs/tech-stack/README.md](docs/tech-stack/README.md) | 설계 기준 10종 기술 스택·공식 문서·오픈소스 고정 참조 추적 지도 |
 | 통합 레퍼런스 허브 | [references/README.md](references/README.md) | 공식 표준·문서(26건), 로컬 오픈소스 미러(16종)·상류 오픈소스(10종), `doctree` 도서·법령(19종), 실무 장애 사례(12건) 구성 및 동기화 안내 |
 | 공식 표준·문서 목차 | [references/official-docs.md](references/official-docs.md) | `RFC 9309`·`Sitemap`·`X-Robots-Tag`·`llms.txt`·`W3C TDMRep`·`RFC 9110/9111/6585/3986/9457`·`schema.org`·`Python`/`Playwright`/`FastAPI`/`PostgreSQL 18`/`Argo` 26건 정본 주소 |
 | 오픈소스 목차 | [references/opensource.md](references/opensource.md) | 로컬 심볼릭 링크 미러 16종 및 상류 크롤링·백엔드 오픈소스 10종 목차 |
